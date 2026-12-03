@@ -691,35 +691,36 @@
       box-shadow: 0 0 26px rgba(255, 209, 102, 0.75), 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
-    /* Stage 5: User's Custom Collage Showcase + Zoom */
+    /* Stage 5: Single Collage Photo Showcase + Click Zoom */
     .collage-heading {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.6rem, 6.2vw, 4rem);
+      font-size: clamp(2.5rem, 6vw, 3.9rem);
       color: #ffd166;
       text-shadow: 0 3px 18px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 77, 141, 0.75);
       line-height: 1.15;
       margin-bottom: 2px;
     }
 
-    .collage-showcase-card {
+    .single-collage-frame {
       position: relative;
-      max-width: min(88vw, 430px);
+      max-width: min(86vw, 380px);
       max-height: 58vh;
-      background: rgba(58, 7, 36, 0.52);
+      background: rgba(58, 7, 36, 0.54);
       border: 2.5px solid #ffd166;
       border-radius: 22px;
       padding: 10px;
-      margin: 10px auto 6px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6), 0 0 34px rgba(255, 77, 141, 0.4);
+      margin: 8px auto 6px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 34px rgba(255, 77, 141, 0.45);
       cursor: zoom-in;
       z-index: 10;
       animation: collageFloatPulse 3.6s ease-in-out infinite alternate, collagePopIn 0.65s cubic-bezier(0.18, 1.25, 0.35, 1);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
 
-    .collage-showcase-card:hover {
+    .single-collage-frame:hover {
       transform: scale(1.04) translateY(-4px);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 209, 102, 0.65);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.75), 0 0 42px rgba(255, 209, 102, 0.65);
+      animation-play-state: paused;
     }
 
     @keyframes collagePopIn {
@@ -732,11 +733,7 @@
       100% { transform: translateY(-6px) rotate(0.8deg); }
     }
 
-    .collage-showcase-card:hover {
-      animation-play-state: paused;
-    }
-
-    .collage-main-img {
+    .single-collage-img {
       display: block;
       width: 100%;
       max-height: 46vh;
@@ -747,7 +744,7 @@
     .collage-sub-caption {
       margin-top: 8px;
       font-family: 'Pacifico', cursive;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: #ffe89e;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
@@ -963,15 +960,15 @@
     </div>
   </section>
 
-  <!-- Stage 5: Memory Collage with Click Zoom -->
+  <!-- Stage 5: Single Collage Photo with Click Zoom -->
   <section class="scene-box" id="collageScene">
     <h2 class="collage-heading">Our Beautiful Memories 💖</h2>
     <div class="cake-sub-label" style="margin-bottom:6px;">DINU MANIKA • SWEET 17 • DECEMBER 4, 2026</div>
 
-    <div class="collage-showcase-card" id="collageCard" title="Tap collage to zoom 💖">
+    <div class="single-collage-frame" id="singleCollageFrame" title="Tap collage to zoom 💖">
       <img
-        class="collage-main-img"
-        id="collageMainImg"
+        class="single-collage-img"
+        id="singleCollageImg"
         src="InShot_20261203_104406665[1].jpg"
         alt="Dinu Manika 17th Birthday Collage"
         onerror="if(!this.dataset.triedFallback){ this.dataset.triedFallback='1'; this.src='Picsart_26-12-02_19-20-58-332[1].jpg'; }"
@@ -1403,8 +1400,8 @@
     const endingSealWrap = document.getElementById('endingSealWrap');
 
     const collageScene = document.getElementById('collageScene');
-    const collageCard = document.getElementById('collageCard');
-    const collageMainImg = document.getElementById('collageMainImg');
+    const singleCollageFrame = document.getElementById('singleCollageFrame');
+    const singleCollageImg = document.getElementById('singleCollageImg');
     const photoLightbox = document.getElementById('photoLightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
@@ -1652,9 +1649,9 @@
       openPhotoLightbox(keepsakePhoto.currentSrc || keepsakePhoto.src, 'Dinu Manika • Forever Promise 💞');
     });
 
-    collageCard.addEventListener('click', (e) => {
+    singleCollageFrame.addEventListener('click', (e) => {
       e.stopPropagation();
-      openPhotoLightbox(collageMainImg.currentSrc || collageMainImg.src, 'Dinu Manika • Sweet 17 Collage 💖✨');
+      openPhotoLightbox(singleCollageImg.currentSrc || singleCollageImg.src, 'Dinu Manika • Sweet 17 Collage 💖✨');
     });
 
     lightboxCloseBtn.addEventListener('click', (e) => {
@@ -1790,7 +1787,7 @@
         e.target.closest('.touch-seal-wrap') ||
         e.target.closest('.sweet-note-pill') ||
         e.target.closest('.keepsake-mini-photo') ||
-        e.target.closest('.collage-showcase-card') ||
+        e.target.closest('.single-collage-frame') ||
         e.target.closest('.photo-lightbox')
       ) return;
 
