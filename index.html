@@ -691,6 +691,98 @@
       box-shadow: 0 0 26px rgba(255, 209, 102, 0.75), 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
+    /* Stage 5: Beautiful Collage Style Card with Pins */
+    .collage-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 6.5vw, 4.2rem);
+      color: #ffd166;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 77, 141, 0.75);
+      line-height: 1.15;
+      margin-bottom: 3px;
+    }
+
+    .collage-wrap {
+      position: relative;
+      max-width: 550px;
+      width: 100%;
+      height: min(64vh, 480px);
+      margin: 12px auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .collage-photo-frame {
+      position: relative;
+      background: rgba(58, 7, 36, 0.58);
+      border: 2.5px solid #ffd166;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+      cursor: zoom-in;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease, z-index 0.2s;
+      z-index: 11;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .collage-photo-frame:hover {
+      transform: scale(1.14) rotate(0deg) translateZ(10px) !important;
+      box-shadow: 0 16px 36px rgba(255,209,102,0.4), 0 12px 34px rgba(0,0,0,0.65);
+      z-index: 20;
+    }
+
+    .collage-photo-frame::before {
+      content: '📌';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(12deg);
+      font-size: 16px;
+      z-index: 15;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    }
+
+    .collage-img {
+      width: 100%;
+      height: 80%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .collage-lbl {
+      margin-top: auto;
+      font-family: 'Pacifico', cursive;
+      font-size: 0.95rem;
+      color: #ffb3c8;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    /* Varying rotations for candid pins collage */
+    .pin-rot-1 { transform: rotate(-5.5deg); grid-column: 1; grid-row: 1; }
+    .pin-rot-2 { transform: rotate(4.8deg); grid-column: 2; grid-row: 1; }
+    .pin-rot-3 { transform: rotate(-3.5deg); grid-column: 3; grid-row: 1; }
+    .pin-rot-4 { transform: rotate(6.2deg); grid-column: 1; grid-row: 2; }
+    .pin-rot-5 { transform: rotate(-4.2deg); grid-column: 2; grid-row: 2; }
+    .pin-rot-6 { transform: rotate(5deg); grid-column: 3; grid-row: 2; }
+
+    @media (max-width: 640px) {
+      .collage-wrap {
+        height: min(52vh, 320px);
+        gap: 6px;
+      }
+      .collage-photo-frame::before { font-size: 13px; top: -10px; }
+      .collage-lbl { font-size: 0.76rem; }
+    }
+
     /* Photo Lightbox Modal */
     .photo-lightbox {
       position: fixed;
@@ -810,7 +902,7 @@
   </div>
 
   <div class="hud-bar" id="hudBar">
-    <span class="hud-btn" id="stepBadge" style="cursor:default;">💘 1/4 • Far Bow Shot</span>
+    <span class="hud-btn" id="stepBadge" style="cursor:default;">💘 1/5 • Far Bow Shot</span>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <button class="hud-btn" id="fireworksBtn">🎆 Heart Fireworks</button>
       <button class="hud-btn" id="nextStageBtn">Next ➡</button>
@@ -894,10 +986,51 @@
         <span id="endingTypeText"></span><span class="type-cursor">|</span>
       </div>
       <div class="letter-sign">Forever Yours • Dec 4, 2026 💖</div>
-      <div class="ending-actions">
-        <button class="hud-btn" id="endingBurstBtn">💖 More Heart Fireworks</button>
-        <button class="hud-btn" id="endingReplayBtn">🔁 Watch Again</button>
+    </div>
+
+    <div class="touch-seal-wrap" id="endingSealWrap">
+      <div class="touch-heart-btn" id="endingHeartBtn">📸</div>
+      <div class="touch-seal-hint">✨ මගේ සුදුගේ Collage එක බලන්න Heart එක Touch කරන්න ✨</div>
+    </div>
+  </section>
+
+  <!-- Stage 5: memory collage with click zoom -->
+  <section class="scene-box" id="collageScene">
+    <h2 class="collage-heading">Our Beautiful Memories 💖</h2>
+    <div class="cake-sub-label" style="margin-bottom:10px;">DINU MANIKA • SWEET 17 • DECEMBER 4, 2026</div>
+
+    <div class="collage-wrap">
+      <div class="collage-photo-frame pin-rot-1" data-caption="Happy 17th Birthday • Dinu Manika 💛">
+        <img class="collage-img" src="Picsart_26-12-02_19-20-58-332[1].jpg" alt="Collage Photo 1" onerror="this.src='photo.jpg'" />
+        <span class="collage-lbl">17 Birthday ✨</span>
       </div>
+      <div class="collage-photo-frame pin-rot-2" data-caption="Always Shining • Dinu 🌟">
+        <img class="collage-img" src="photo.jpg" alt="Collage Photo 2" />
+        <span class="collage-lbl">Sudu 💖</span>
+      </div>
+      <div class="collage-photo-frame pin-rot-3" data-caption="Happy Birthday • Yellow Vibe 🌼">
+        <img class="collage-img" src="Picsart_26-12-02_19-20-58-332[1].jpg" alt="Collage Photo 3" onerror="this.src='photo.jpg'" />
+        <span class="collage-lbl">Happy Day 🎈</span>
+      </div>
+      <div class="collage-photo-frame pin-rot-4" data-caption="Memorable Moments • Beautiful Dinu 📸">
+        <img class="collage-img" src="photo.jpg" alt="Collage Photo 4" />
+        <span class="collage-lbl">Beautiful 🌸</span>
+      </div>
+      <div class="collage-photo-frame pin-rot-5" data-caption="Sweetest Smile • Memory Collage 😍">
+        <img class="collage-img" src="Picsart_26-12-02_19-20-58-332[1].jpg" alt="Collage Photo 5" onerror="this.src='photo.jpg'" />
+        <span class="collage-lbl">Our Story 💞</span>
+      </div>
+      <div class="collage-photo-frame pin-rot-6" data-caption="Forever Yours • Dec 4, 2026 💫">
+        <img class="collage-img" src="photo.jpg" alt="Collage Photo 6" />
+        <span class="collage-lbl">Sweet 17 🍰</span>
+      </div>
+    </div>
+
+    <div class="bow-guide-pill" style="position:static; display:inline-block; margin-top:6px;">✨ Tap any photo to zoom & show full memory 💖</div>
+
+    <div class="ending-actions" style="margin-top:12px;">
+      <button class="hud-btn" id="collageBurstBtn">💖 More Heart Fireworks</button>
+      <button class="hud-btn" id="collageReplayBtn">🔁 Watch Again</button>
     </div>
   </section>
 
@@ -905,7 +1038,7 @@
     <div class="lightbox-card" id="lightboxCard">
       <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close photo">×</button>
       <img class="lightbox-img" id="lightboxImg" src="" alt="Dinu Manika Enlarged Photo" />
-      <div class="lightbox-caption">Dinu Manika • Sweet 17 💖✨</div>
+      <div class="lightbox-caption" id="lightboxCaption">Dinu Manika • Sweet 17 💖✨</div>
     </div>
   </div>
 
@@ -930,11 +1063,13 @@
     const photoHearts = [];
     const lanterns = [];
     const stars = [];
+    const particles = []; // Floating petals & sparkles
     const burstHearts = [];
     const fireworks = [];
     const heartTrailPts = [];
     let showHeartTrail = false;
 
+    // Draw Heart shapes
     function drawHeart(x, y, size, rot, color, alpha) {
       ctx.save();
       ctx.translate(x, y);
@@ -953,58 +1088,77 @@
       ctx.restore();
     }
 
+    // Draw Sky Lantern shapes
     function drawLantern(l) {
       ctx.save();
       ctx.translate(l.x, l.y);
       ctx.globalAlpha = l.a;
-      ctx.fillStyle = 'rgba(255, 209, 102, 0.85)';
+      ctx.fillStyle = l.color || 'rgba(255, 179, 71, 0.88)';
       ctx.beginPath();
-      ctx.roundRect(-l.w * 0.5, -l.h * 0.5, l.w, l.h, 5);
+      ctx.roundRect(-l.w * 0.5, -l.h * 0.5, l.w, l.h, 4);
       ctx.fill();
-      ctx.fillStyle = '#fff8d6';
+      ctx.fillStyle = '#fff9d6';
       ctx.beginPath();
-      ctx.arc(0, 1, l.w * 0.24, 0, Math.PI * 2);
+      ctx.arc(0, l.h * 0.25, l.w * 0.28, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
+    // Generate Floating Objects
     for (let i = 0; i < 54; i++) {
       photoHearts.push({
         x: Math.random() * 1920,
         y: Math.random() * 1080,
-        size: Math.random() * 12 + 10,
-        vx: (Math.random() - 0.5) * 1.0,
-        vy: -(Math.random() * 1.05 + 0.7),
+        size: Math.random() * 11 + 9,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: -(Math.random() * 0.9 + 0.6),
         sway: Math.random() * Math.PI * 2,
-        rot: (Math.random() - 0.5) * 0.45,
+        rot: (Math.random() - 0.5) * 0.42,
         col: pinkCols[i % pinkCols.length],
-        a: Math.random() * 0.6 + 0.28
+        a: Math.random() * 0.5 + 0.25
       });
     }
 
-    for (let i = 0; i < 12; i++) {
+    // Sky Lanterns (increased to 28)
+    for (let i = 0; i < 28; i++) {
       lanterns.push({
         x: Math.random() * 1920,
-        y: Math.random() * 1080,
-        w: 12,
-        h: 15,
-        vy: -(Math.random() * 0.45 + 0.3),
+        y: Math.random() * 1080 + 20,
+        w: Math.random() * 5 + 10,
+        h: Math.random() * 6 + 14,
+        vy: -(Math.random() * 0.42 + 0.24),
         sway: Math.random() * Math.PI * 2,
-        a: Math.random() * 0.45 + 0.3
+        color: i % 4 === 0 ? 'rgba(255, 150, 160, 0.82)' : 'rgba(255, 185, 80, 0.88)',
+        a: Math.random() * 0.48 + 0.32
       });
     }
 
-    for (let i = 0; i < 32; i++) {
+    // Stars & Twinkles
+    for (let i = 0; i < 45; i++) {
       stars.push({
         x: Math.random() * 1920,
         y: Math.random() * 1080,
-        r: Math.random() * 1.8 + 0.8,
+        r: Math.random() * 1.5 + 0.6,
         phase: Math.random() * Math.PI * 2
       });
     }
 
+    // Floating Rose Petals / Tiny Particles
+    for (let i = 0; i < 24; i++) {
+      particles.push({
+        x: Math.random() * 1920,
+        y: Math.random() * 1080,
+        r: Math.random() * 3 + 4,
+        vx: (Math.random() - 0.4) * 0.8,
+        vy: Math.random() * 0.4 + 0.5,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.03,
+        color: i % 2 === 0 ? 'rgba(255, 100, 150, 0.4)' : 'rgba(255, 182, 193, 0.5)'
+      });
+    }
+
     function spawnHeartBurst(bx, by, count = 48) {
-      const room = Math.max(0, 150 - burstHearts.length);
+      const room = Math.max(0, 160 - burstHearts.length);
       const tot = Math.min(count, room);
       for (let i = 0; i < tot; i++) {
         const ang = (Math.PI * 2 * i) / tot + (Math.random() - 0.5) * 0.25;
@@ -1098,6 +1252,7 @@
     function loopCanvas() {
       ctx.clearRect(0, 0, W, H);
 
+      // Stars
       for (let i = 0; i < stars.length; i++) {
         const st = stars[i];
         st.phase += 0.04;
@@ -1111,10 +1266,11 @@
         ctx.restore();
       }
 
+      // Sky Lanterns
       for (let i = 0; i < lanterns.length; i++) {
         const l = lanterns[i];
-        l.sway += 0.015;
-        l.x += Math.sin(l.sway) * 0.45;
+        l.sway += 0.012;
+        l.x += Math.sin(l.sway) * 0.42;
         l.y += l.vy;
         if (l.y < -30) {
           l.y = H + 25;
@@ -1123,6 +1279,7 @@
         drawLantern(l);
       }
 
+      // Backdrop floating hearts
       for (let i = 0; i < photoHearts.length; i++) {
         const ph = photoHearts[i];
         ph.sway += 0.022;
@@ -1135,6 +1292,27 @@
         drawHeart(ph.x, ph.y, ph.size, ph.rot + Math.sin(ph.sway) * 0.14, ph.col, ph.a);
       }
 
+      // Soft Floating Rose Petals / confetti
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.rot += p.rotSpeed;
+        p.x += p.vx + Math.sin(p.rot) * 0.2;
+        p.y += p.vy;
+        if (p.y > H + 10) {
+          p.y = -10;
+          p.x = Math.random() * W;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Target trail indicator
       if (showHeartTrail) {
         for (let i = 0; i < heartTrailPts.length; i++) {
           const pt = heartTrailPts[i];
@@ -1149,6 +1327,7 @@
         }
       }
 
+      // Click burst hearts
       for (let i = burstHearts.length - 1; i >= 0; i--) {
         const b = burstHearts[i];
         b.x += b.vx;
@@ -1159,6 +1338,7 @@
         drawHeart(b.x, b.y, b.size, b.rot, b.col, b.a);
       }
 
+      // Glittering firework sparks
       for (let i = fireworks.length - 1; i >= 0; i--) {
         const fw = fireworks[i];
         fw.x += fw.vx;
@@ -1282,9 +1462,13 @@
     const endingScene = document.getElementById('endingScene');
     const endingTypeText = document.getElementById('endingTypeText');
     const keepsakePhoto = document.getElementById('keepsakePhoto');
+    const endingSealWrap = document.getElementById('endingSealWrap');
+
+    const collageScene = document.getElementById('collageScene');
     const photoLightbox = document.getElementById('photoLightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+    const lightboxCaption = document.getElementById('lightboxCaption');
 
     const sweetNotes = [
       'ඔයාගේ හිනාව තමයි මගේ ලෝකේ ලස්සනම දේ',
@@ -1343,7 +1527,7 @@
       isTransitioningStage = true;
       clearStageTimers();
 
-      const sceneMap = { 1: bowScene, 2: cakeScene, 3: letterScene, 4: endingScene };
+      const sceneMap = { 1: bowScene, 2: cakeScene, 3: letterScene, 4: endingScene, 5: collageScene };
       const prevScene = sceneMap[currentStage];
 
       if (useCrazySpin && currentStage === 1 && nextNum === 2) {
@@ -1377,13 +1561,15 @@
       isTransitioningStage = false;
       showHeartTrail = false;
       currentStage = num;
+      
       bowScene.classList.remove('active', 'fade-out', 'crazy-exit');
       cakeScene.classList.remove('active', 'fade-out', 'crazy-exit');
       letterScene.classList.remove('active', 'fade-out', 'crazy-exit');
       endingScene.classList.remove('active', 'fade-out', 'crazy-exit');
+      collageScene.classList.remove('active', 'fade-out', 'crazy-exit');
 
       if (num === 1) {
-        stepBadge.textContent = '💘 1/4 • Far Bow Shot';
+        stepBadge.textContent = '💘 1/5 • Far Bow Shot';
         bowScene.classList.add('active');
         heartTargetBadge.classList.remove('hit-glow');
         shotTypeCard.classList.remove('show', 'crazy-warp');
@@ -1392,11 +1578,11 @@
         bowGuidePill.textContent = '🏹 Pull backward (left) & release to shoot the heart!';
         resetBow();
       } else if (num === 2) {
-        stepBadge.textContent = '🎂 2/4 • 17th Cake';
+        stepBadge.textContent = '🎂 2/5 • 17th Cake';
         cakeScene.classList.add('active');
         buildCakeSequence();
       } else if (num === 3) {
-        stepBadge.textContent = '💌 3/4 • Love Letter';
+        stepBadge.textContent = '💌 3/5 • Love Letter';
         letterScene.classList.add('active');
         letterSealWrap.classList.remove('show');
         noteIdx = 0;
@@ -1414,16 +1600,26 @@
           }
         );
       } else if (num === 4) {
-        stepBadge.textContent = '✨ 4/4 • 17th Promise';
+        stepBadge.textContent = '✨ 4/5 • 17th Promise';
         endingScene.classList.add('active');
+        endingSealWrap.classList.remove('show');
         launchFireworkSalvo();
         spawnHeartBurst(W * 0.5, H * 0.4, 60);
         typeLetters(
           null,
           endingTypeText,
           '17ක් වෙන මේ අලුත් පරිච්ඡේදයේ හැම හීනයක්ම, හැම සිනහවක්ම ඔයාට ලැබෙන්න ඕනේ. මොන දේ ආවත් මගේ ආදරේයි, මගේ සහයෝගයයි හැමදාම ඔයා එක්ක තියෙනවා. Happy 17th Birthday, Dinu Manika! 💖✨',
-          78
+          78,
+          () => {
+            endingSealWrap.classList.add('show');
+            launchHeartFirework(W * 0.5, H * 0.74, 4.2);
+          }
         );
+      } else if (num === 5) {
+        stepBadge.textContent = '📸 5/5 • Memory Collage';
+        collageScene.classList.add('active');
+        launchFireworkSalvo();
+        spawnHeartBurst(W * 0.5, H * 0.45, 70);
       }
     }
 
@@ -1492,13 +1688,18 @@
     });
 
     /* Photo Lightbox Zoom Controls */
-    function openPhotoLightbox() {
-      lightboxImg.src = keepsakePhoto.currentSrc || keepsakePhoto.src;
+    function openPhotoLightbox(src, captionText) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = captionText || "Dinu Manika • Sweet 17 💖";
       photoLightbox.classList.add('open');
       photoLightbox.setAttribute('aria-hidden', 'false');
-      const r = keepsakePhoto.getBoundingClientRect();
-      spawnHeartBurst(r.left + r.width * 0.5, r.top + r.height * 0.5, 28);
+      
+      crazyFlash.classList.remove('active');
+      void crazyFlash.offsetWidth;
+      crazyFlash.classList.add('active');
+
       launchHeartFirework(W * 0.5, H * 0.35, 3.8);
+      spawnHeartBurst(W * 0.5, H * 0.5, 20);
     }
 
     function closePhotoLightbox() {
@@ -1508,7 +1709,17 @@
 
     keepsakePhoto.addEventListener('click', (e) => {
       e.stopPropagation();
-      openPhotoLightbox();
+      openPhotoLightbox(keepsakePhoto.currentSrc || keepsakePhoto.src, "Dinu Manika • Forever Promise 💞");
+    });
+
+    // Pin polaroid gallery events for Step 5
+    document.querySelectorAll('.collage-photo-frame').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const img = el.querySelector('.collage-img');
+        const cap = el.getAttribute('data-caption');
+        openPhotoLightbox(img.currentSrc || img.src, cap);
+      });
     });
 
     lightboxCloseBtn.addEventListener('click', (e) => {
@@ -1545,7 +1756,7 @@
 
     document.getElementById('nextStageBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      const nextNum = currentStage < 4 ? currentStage + 1 : 1;
+      const nextNum = currentStage < 5 ? currentStage + 1 : 1;
       triggerCrazyStageTransition(nextNum, currentStage === 1 && nextNum === 2);
     });
 
@@ -1613,17 +1824,30 @@
       }, 650));
     });
 
-    document.getElementById('endingBurstBtn').addEventListener('click', (e) => {
+    endingSealWrap.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const rect = endingSealWrap.getBoundingClientRect();
+      const tx = rect.left + rect.width * 0.5;
+      const ty = rect.top + rect.height * 0.5;
+      launchHeartFirework(tx, ty, 5.0);
+      spawnHeartBurst(tx, ty, 56);
+      stageTimers.push(setTimeout(() => {
+        if (currentStage === 4) goStage(5);
+      }, 650));
+    });
+
+    document.getElementById('collageBurstBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       launchFireworkSalvo();
       spawnHeartBurst(W * 0.5, H * 0.45, 50);
     });
 
-    document.getElementById('endingReplayBtn').addEventListener('click', (e) => {
+    document.getElementById('collageReplayBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       goStage(1);
     });
 
+    // Firework & Tiny dynamic Sky Lantern on Tap
     document.addEventListener('click', (e) => {
       if (
         e.target.closest('button') ||
@@ -1632,11 +1856,27 @@
         e.target.closest('.touch-seal-wrap') ||
         e.target.closest('.sweet-note-pill') ||
         e.target.closest('.keepsake-mini-photo') ||
+        e.target.closest('.collage-photo-frame') ||
         e.target.closest('.photo-lightbox')
       ) return;
+
       launchHeartFirework(e.clientX, e.clientY, 3.8);
       launchFirework(e.clientX, e.clientY);
       spawnHeartBurst(e.clientX, e.clientY, 18);
+
+      // Add one floating lantern on tap
+      if (lanterns.length < 40) {
+        lanterns.push({
+          x: e.clientX,
+          y: e.clientY,
+          w: Math.random() * 4 + 8,
+          h: Math.random() * 5 + 11,
+          vy: -(Math.random() * 0.38 + 0.2),
+          sway: Math.random() * Math.PI,
+          color: 'rgba(255, 160, 110, 0.85)',
+          a: 0.9
+        });
+      }
     });
   </script>
 </body>
