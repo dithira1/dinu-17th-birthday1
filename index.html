@@ -25,7 +25,7 @@
       touch-action: none;
     }
 
-    /* Clearer Dinu Manika Photo Background + Romantic Pink Tint (No Galaxy) */
+    /* Clearer Dinu Manika Photo Background + Romantic Pink Tint */
     .photo-bg-layer {
       position: fixed;
       inset: 0;
@@ -691,96 +691,65 @@
       box-shadow: 0 0 26px rgba(255, 209, 102, 0.75), 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
-    /* Stage 5: Beautiful Collage Style Card with Pins */
+    /* Stage 5: User's Custom Collage Showcase + Zoom */
     .collage-heading {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.8rem, 6.5vw, 4.2rem);
+      font-size: clamp(2.6rem, 6.2vw, 4rem);
       color: #ffd166;
       text-shadow: 0 3px 18px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 77, 141, 0.75);
       line-height: 1.15;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
-    .collage-wrap {
+    .collage-showcase-card {
       position: relative;
-      max-width: 550px;
-      width: 100%;
-      height: min(64vh, 480px);
-      margin: 12px auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 12px;
-      z-index: 10;
-    }
-
-    .collage-photo-frame {
-      position: relative;
-      background: rgba(58, 7, 36, 0.58);
+      max-width: min(88vw, 430px);
+      max-height: 58vh;
+      background: rgba(58, 7, 36, 0.52);
       border: 2.5px solid #ffd166;
-      border-radius: 14px;
-      padding: 6px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+      border-radius: 22px;
+      padding: 10px;
+      margin: 10px auto 6px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6), 0 0 34px rgba(255, 77, 141, 0.4);
       cursor: zoom-in;
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease, z-index 0.2s;
-      z-index: 11;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
+      z-index: 10;
+      animation: collageFloatPulse 3.6s ease-in-out infinite alternate, collagePopIn 0.65s cubic-bezier(0.18, 1.25, 0.35, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
 
-    .collage-photo-frame:hover {
-      transform: scale(1.14) rotate(0deg) translateZ(10px) !important;
-      box-shadow: 0 16px 36px rgba(255,209,102,0.4), 0 12px 34px rgba(0,0,0,0.65);
-      z-index: 20;
+    .collage-showcase-card:hover {
+      transform: scale(1.04) translateY(-4px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 209, 102, 0.65);
     }
 
-    .collage-photo-frame::before {
-      content: '📌';
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%) rotate(12deg);
-      font-size: 16px;
-      z-index: 15;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    @keyframes collagePopIn {
+      0% { opacity: 0; transform: scale(0.65) rotate(-4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
 
-    .collage-img {
+    @keyframes collageFloatPulse {
+      0% { transform: translateY(0px) rotate(-0.8deg); }
+      100% { transform: translateY(-6px) rotate(0.8deg); }
+    }
+
+    .collage-showcase-card:hover {
+      animation-play-state: paused;
+    }
+
+    .collage-main-img {
+      display: block;
       width: 100%;
-      height: 80%;
-      object-fit: cover;
-      border-radius: 8px;
+      max-height: 46vh;
+      object-fit: contain;
+      border-radius: 15px;
     }
 
-    .collage-lbl {
-      margin-top: auto;
+    .collage-sub-caption {
+      margin-top: 8px;
       font-family: 'Pacifico', cursive;
-      font-size: 0.95rem;
-      color: #ffb3c8;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden;
-    }
-
-    /* Varying rotations for candid pins collage */
-    .pin-rot-1 { transform: rotate(-5.5deg); grid-column: 1; grid-row: 1; }
-    .pin-rot-2 { transform: rotate(4.8deg); grid-column: 2; grid-row: 1; }
-    .pin-rot-3 { transform: rotate(-3.5deg); grid-column: 3; grid-row: 1; }
-    .pin-rot-4 { transform: rotate(6.2deg); grid-column: 1; grid-row: 2; }
-    .pin-rot-5 { transform: rotate(-4.2deg); grid-column: 2; grid-row: 2; }
-    .pin-rot-6 { transform: rotate(5deg); grid-column: 3; grid-row: 2; }
-
-    @media (max-width: 640px) {
-      .collage-wrap {
-        height: min(52vh, 320px);
-        gap: 6px;
-      }
-      .collage-photo-frame::before { font-size: 13px; top: -10px; }
-      .collage-lbl { font-size: 0.76rem; }
+      font-size: 1rem;
+      color: #ffe89e;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
 
     /* Photo Lightbox Modal */
@@ -792,7 +761,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(20, 2, 12, 0.84);
+      background: rgba(20, 2, 12, 0.86);
       backdrop-filter: blur(8px);
       opacity: 0;
       transition: opacity 0.28s ease;
@@ -805,13 +774,13 @@
 
     .lightbox-card {
       position: relative;
-      max-width: min(90vw, 540px);
-      max-height: 86vh;
-      background: rgba(58, 7, 36, 0.72);
+      max-width: min(92vw, 560px);
+      max-height: 88vh;
+      background: rgba(58, 7, 36, 0.78);
       border: 2.5px solid #ffd166;
       border-radius: 24px;
       padding: 12px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75), 0 0 45px rgba(255, 77, 141, 0.45);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78), 0 0 45px rgba(255, 77, 141, 0.5);
       transform: scale(0.55) rotate(-4deg);
       transition: transform 0.36s cubic-bezier(0.18, 1.25, 0.35, 1);
       cursor: default;
@@ -824,7 +793,7 @@
     .lightbox-img {
       display: block;
       max-width: 100%;
-      max-height: 72vh;
+      max-height: 74vh;
       width: auto;
       height: auto;
       border-radius: 16px;
@@ -870,7 +839,7 @@
     }
 
     .ending-actions {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       gap: 10px;
       justify-content: center;
@@ -994,41 +963,23 @@
     </div>
   </section>
 
-  <!-- Stage 5: memory collage with click zoom -->
+  <!-- Stage 5: Memory Collage with Click Zoom -->
   <section class="scene-box" id="collageScene">
     <h2 class="collage-heading">Our Beautiful Memories 💖</h2>
-    <div class="cake-sub-label" style="margin-bottom:10px;">DINU MANIKA • SWEET 17 • DECEMBER 4, 2026</div>
+    <div class="cake-sub-label" style="margin-bottom:6px;">DINU MANIKA • SWEET 17 • DECEMBER 4, 2026</div>
 
-    <div class="collage-wrap">
-      <div class="collage-photo-frame pin-rot-1" data-caption="Happy 17th Birthday • Dinu Manika 💛">
-        <img class="collage-img" src="Picsart_26-12-02_19-20-58-332[1].jpg" alt="Collage Photo 1" onerror="this.src='photo.jpg'" />
-        <span class="collage-lbl">17 Birthday ✨</span>
-      </div>
-      <div class="collage-photo-frame pin-rot-2" data-caption="Always Shining • Dinu 🌟">
-        <img class="collage-img" src="photo.jpg" alt="Collage Photo 2" />
-        <span class="collage-lbl">Sudu 💖</span>
-      </div>
-      <div class="collage-photo-frame pin-rot-3" data-caption="Happy Birthday • Yellow Vibe 🌼">
-        <img class="collage-img" src="Picsart_26-12-02_19-20-58-332[1].jpg" alt="Collage Photo 3" onerror="this.src='photo.jpg'" />
-        <span class="collage-lbl">Happy Day 🎈</span>
-      </div>
-      <div class="collage-photo-frame pin-rot-4" data-caption="Memorable Moments • Beautiful Dinu 📸">
-        <img class="collage-img" src="photo.jpg" alt="Collage Photo 4" />
-        <span class="collage-lbl">Beautiful 🌸</span>
-      </div>
-      <div class="collage-photo-frame pin-rot-5" data-caption="Sweetest Smile • Memory Collage 😍">
-        <img class="collage-img" src="Picsart_26-12-02_19-20-58-332[1].jpg" alt="Collage Photo 5" onerror="this.src='photo.jpg'" />
-        <span class="collage-lbl">Our Story 💞</span>
-      </div>
-      <div class="collage-photo-frame pin-rot-6" data-caption="Forever Yours • Dec 4, 2026 💫">
-        <img class="collage-img" src="photo.jpg" alt="Collage Photo 6" />
-        <span class="collage-lbl">Sweet 17 🍰</span>
-      </div>
+    <div class="collage-showcase-card" id="collageCard" title="Tap collage to zoom 💖">
+      <img
+        class="collage-main-img"
+        id="collageMainImg"
+        src="InShot_20261203_104406665[1].jpg"
+        alt="Dinu Manika 17th Birthday Collage"
+        onerror="if(!this.dataset.triedFallback){ this.dataset.triedFallback='1'; this.src='Picsart_26-12-02_19-20-58-332[1].jpg'; }"
+      />
+      <div class="collage-sub-caption">✨ Tap collage to zoom • Sweet 17 Memories 💖</div>
     </div>
 
-    <div class="bow-guide-pill" style="position:static; display:inline-block; margin-top:6px;">✨ Tap any photo to zoom & show full memory 💖</div>
-
-    <div class="ending-actions" style="margin-top:12px;">
+    <div class="ending-actions">
       <button class="hud-btn" id="collageBurstBtn">💖 More Heart Fireworks</button>
       <button class="hud-btn" id="collageReplayBtn">🔁 Watch Again</button>
     </div>
@@ -1063,13 +1014,12 @@
     const photoHearts = [];
     const lanterns = [];
     const stars = [];
-    const particles = []; // Floating petals & sparkles
+    const particles = [];
     const burstHearts = [];
     const fireworks = [];
     const heartTrailPts = [];
     let showHeartTrail = false;
 
-    // Draw Heart shapes
     function drawHeart(x, y, size, rot, color, alpha) {
       ctx.save();
       ctx.translate(x, y);
@@ -1088,7 +1038,6 @@
       ctx.restore();
     }
 
-    // Draw Sky Lantern shapes
     function drawLantern(l) {
       ctx.save();
       ctx.translate(l.x, l.y);
@@ -1104,7 +1053,6 @@
       ctx.restore();
     }
 
-    // Generate Floating Objects
     for (let i = 0; i < 54; i++) {
       photoHearts.push({
         x: Math.random() * 1920,
@@ -1119,7 +1067,6 @@
       });
     }
 
-    // Sky Lanterns (increased to 28)
     for (let i = 0; i < 28; i++) {
       lanterns.push({
         x: Math.random() * 1920,
@@ -1133,7 +1080,6 @@
       });
     }
 
-    // Stars & Twinkles
     for (let i = 0; i < 45; i++) {
       stars.push({
         x: Math.random() * 1920,
@@ -1143,7 +1089,6 @@
       });
     }
 
-    // Floating Rose Petals / Tiny Particles
     for (let i = 0; i < 24; i++) {
       particles.push({
         x: Math.random() * 1920,
@@ -1252,7 +1197,6 @@
     function loopCanvas() {
       ctx.clearRect(0, 0, W, H);
 
-      // Stars
       for (let i = 0; i < stars.length; i++) {
         const st = stars[i];
         st.phase += 0.04;
@@ -1266,7 +1210,6 @@
         ctx.restore();
       }
 
-      // Sky Lanterns
       for (let i = 0; i < lanterns.length; i++) {
         const l = lanterns[i];
         l.sway += 0.012;
@@ -1279,7 +1222,6 @@
         drawLantern(l);
       }
 
-      // Backdrop floating hearts
       for (let i = 0; i < photoHearts.length; i++) {
         const ph = photoHearts[i];
         ph.sway += 0.022;
@@ -1292,7 +1234,6 @@
         drawHeart(ph.x, ph.y, ph.size, ph.rot + Math.sin(ph.sway) * 0.14, ph.col, ph.a);
       }
 
-      // Soft Floating Rose Petals / confetti
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.rot += p.rotSpeed;
@@ -1312,7 +1253,6 @@
         ctx.restore();
       }
 
-      // Target trail indicator
       if (showHeartTrail) {
         for (let i = 0; i < heartTrailPts.length; i++) {
           const pt = heartTrailPts[i];
@@ -1327,7 +1267,6 @@
         }
       }
 
-      // Click burst hearts
       for (let i = burstHearts.length - 1; i >= 0; i--) {
         const b = burstHearts[i];
         b.x += b.vx;
@@ -1338,7 +1277,6 @@
         drawHeart(b.x, b.y, b.size, b.rot, b.col, b.a);
       }
 
-      // Glittering firework sparks
       for (let i = fireworks.length - 1; i >= 0; i--) {
         const fw = fireworks[i];
         fw.x += fw.vx;
@@ -1465,6 +1403,8 @@
     const endingSealWrap = document.getElementById('endingSealWrap');
 
     const collageScene = document.getElementById('collageScene');
+    const collageCard = document.getElementById('collageCard');
+    const collageMainImg = document.getElementById('collageMainImg');
     const photoLightbox = document.getElementById('photoLightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
@@ -1561,7 +1501,7 @@
       isTransitioningStage = false;
       showHeartTrail = false;
       currentStage = num;
-      
+
       bowScene.classList.remove('active', 'fade-out', 'crazy-exit');
       cakeScene.classList.remove('active', 'fade-out', 'crazy-exit');
       letterScene.classList.remove('active', 'fade-out', 'crazy-exit');
@@ -1690,16 +1630,16 @@
     /* Photo Lightbox Zoom Controls */
     function openPhotoLightbox(src, captionText) {
       lightboxImg.src = src;
-      lightboxCaption.textContent = captionText || "Dinu Manika • Sweet 17 💖";
+      lightboxCaption.textContent = captionText || 'Dinu Manika • Sweet 17 💖✨';
       photoLightbox.classList.add('open');
       photoLightbox.setAttribute('aria-hidden', 'false');
-      
+
       crazyFlash.classList.remove('active');
       void crazyFlash.offsetWidth;
       crazyFlash.classList.add('active');
 
       launchHeartFirework(W * 0.5, H * 0.35, 3.8);
-      spawnHeartBurst(W * 0.5, H * 0.5, 20);
+      spawnHeartBurst(W * 0.5, H * 0.5, 22);
     }
 
     function closePhotoLightbox() {
@@ -1709,17 +1649,12 @@
 
     keepsakePhoto.addEventListener('click', (e) => {
       e.stopPropagation();
-      openPhotoLightbox(keepsakePhoto.currentSrc || keepsakePhoto.src, "Dinu Manika • Forever Promise 💞");
+      openPhotoLightbox(keepsakePhoto.currentSrc || keepsakePhoto.src, 'Dinu Manika • Forever Promise 💞');
     });
 
-    // Pin polaroid gallery events for Step 5
-    document.querySelectorAll('.collage-photo-frame').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const img = el.querySelector('.collage-img');
-        const cap = el.getAttribute('data-caption');
-        openPhotoLightbox(img.currentSrc || img.src, cap);
-      });
+    collageCard.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPhotoLightbox(collageMainImg.currentSrc || collageMainImg.src, 'Dinu Manika • Sweet 17 Collage 💖✨');
     });
 
     lightboxCloseBtn.addEventListener('click', (e) => {
@@ -1847,7 +1782,6 @@
       goStage(1);
     });
 
-    // Firework & Tiny dynamic Sky Lantern on Tap
     document.addEventListener('click', (e) => {
       if (
         e.target.closest('button') ||
@@ -1856,7 +1790,7 @@
         e.target.closest('.touch-seal-wrap') ||
         e.target.closest('.sweet-note-pill') ||
         e.target.closest('.keepsake-mini-photo') ||
-        e.target.closest('.collage-photo-frame') ||
+        e.target.closest('.collage-showcase-card') ||
         e.target.closest('.photo-lightbox')
       ) return;
 
@@ -1864,7 +1798,6 @@
       launchFirework(e.clientX, e.clientY);
       spawnHeartBurst(e.clientX, e.clientY, 18);
 
-      // Add one floating lantern on tap
       if (lanterns.length < 40) {
         lanterns.push({
           x: e.clientX,
