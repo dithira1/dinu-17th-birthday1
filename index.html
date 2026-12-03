@@ -787,10 +787,10 @@
       box-shadow: 0 0 26px rgba(255, 209, 102, 0.75), 0 10px 28px rgba(0, 0, 0, 0.55);
     }
 
-    /* Stage 5: Single Collage Photo Showcase + Shine Sweep + Click Zoom */
+    /* Stage 5: Dual Collage Photo Showcase + Shine Sweep + Click Zoom */
     .collage-heading {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.5rem, 6vw, 3.9rem);
+      font-size: clamp(2.3rem, 5.6vw, 3.6rem);
       color: #ffd166;
       text-shadow: 0 3px 18px rgba(0, 0, 0, 0.9), 0 0 22px rgba(255, 77, 141, 0.75);
       line-height: 1.15;
@@ -798,21 +798,33 @@
       animation: gentleHeartbeat 2.2s ease-in-out infinite;
     }
 
+    .collage-dual-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 94vw;
+      margin: 6px auto;
+      z-index: 10;
+    }
+
     .single-collage-frame {
       position: relative;
       overflow: hidden;
-      max-width: min(86vw, 380px);
-      max-height: 58vh;
+      width: min(44vw, 275px);
       background: rgba(58, 7, 36, 0.54);
       border: 2.5px solid #ffd166;
       border-radius: 22px;
-      padding: 10px;
-      margin: 8px auto 6px;
+      padding: 8px;
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 34px rgba(255, 77, 141, 0.45);
       cursor: zoom-in;
-      z-index: 10;
       animation: collageFloatPulse 3.6s ease-in-out infinite alternate, collagePopIn 0.65s cubic-bezier(0.18, 1.25, 0.35, 1);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .single-collage-frame.alt-delay {
+      animation: collageFloatPulseAlt 3.9s ease-in-out infinite alternate, collagePopIn 0.72s cubic-bezier(0.18, 1.25, 0.35, 1);
     }
 
     .single-collage-frame::after {
@@ -834,7 +846,7 @@
     }
 
     .single-collage-frame:hover {
-      transform: scale(1.04) translateY(-4px);
+      transform: scale(1.05) translateY(-4px);
       box-shadow: 0 22px 54px rgba(0, 0, 0, 0.75), 0 0 42px rgba(255, 209, 102, 0.65);
       animation-play-state: paused;
     }
@@ -845,22 +857,28 @@
     }
 
     @keyframes collageFloatPulse {
-      0% { transform: translateY(0px) rotate(-0.8deg); }
-      100% { transform: translateY(-6px) rotate(0.8deg); }
+      0% { transform: translateY(0px) rotate(-0.9deg); }
+      100% { transform: translateY(-6px) rotate(0.9deg); }
+    }
+
+    @keyframes collageFloatPulseAlt {
+      0% { transform: translateY(-5px) rotate(0.9deg); }
+      100% { transform: translateY(2px) rotate(-0.9deg); }
     }
 
     .single-collage-img {
       display: block;
       width: 100%;
-      max-height: 46vh;
-      object-fit: contain;
+      height: 36vh;
+      max-height: 280px;
+      object-fit: cover;
       border-radius: 15px;
     }
 
     .collage-sub-caption {
-      margin-top: 8px;
+      margin-top: 6px;
       font-family: 'Pacifico', cursive;
-      font-size: 0.98rem;
+      font-size: 0.86rem;
       color: #ffe89e;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
     }
@@ -989,12 +1007,12 @@
   <div class="crazy-flash" id="crazyFlash"></div>
   <div class="crazy-ring" id="crazyRing"></div>
 
-  <!-- Lock Screen (Auto-unlocks 15s after page load for quick testing) -->
+  <!-- Lock Screen (Unlocks: December 4, 2026 at 12:00 AM) -->
   <div class="lock-screen" id="lockScreen">
     <div class="lock-card">
-      <div class="date-pill">⏳ COUNTDOWN LOCK • AUTO UNLOCK TEST</div>
+      <div class="date-pill">🗓️ DEC 4, 2026 • 12:00 AM UNLOCK</div>
       <h1 class="lock-title">Sweet 17 Surprise</h1>
-      <p class="lock-sub">Dinu Manika's 17th birthday surprise is locked until the countdown finishes.</p>
+      <p class="lock-sub">Dinu Manika's 17th birthday surprise unlocks on <strong>December 4, 2026 at 12:00 AM</strong>.</p>
       <div class="timer-grid">
         <div class="timer-box">
           <div class="timer-num" id="cdDays">00</div>
@@ -1009,11 +1027,11 @@
           <div class="timer-lbl">MINS</div>
         </div>
         <div class="timer-box">
-          <div class="timer-num" id="cdSecs">15</div>
+          <div class="timer-num" id="cdSecs">00</div>
           <div class="timer-lbl">SECS</div>
         </div>
       </div>
-      <div class="lock-note">💖 Countdown එක ඉවර වුණාම ඉබේම Unlock වෙයි ✨</div>
+      <div class="lock-note">💖 දෙසැම්බර් 4 මැදියම් රැයට ඉබේම Unlock වෙයි ✨</div>
     </div>
   </div>
 
@@ -1115,24 +1133,37 @@
 
     <div class="touch-seal-wrap" id="endingSealWrap">
       <div class="touch-heart-btn" id="endingHeartBtn">📸</div>
-      <div class="touch-seal-hint">✨ මගේ සුදුගේ Collage එක බලන්න Heart එක Touch කරන්න ✨</div>
+      <div class="touch-seal-hint">✨ මගේ සුදුගේ Collages බලන්න Heart එක Touch කරන්න ✨</div>
     </div>
   </section>
 
-  <!-- Stage 5: Single Collage Photo with Shine + Click Zoom -->
+  <!-- Stage 5: Two Collage Photos with Shine + Click Zoom -->
   <section class="scene-box" id="collageScene">
     <h2 class="collage-heading">Our Beautiful Memories 💖</h2>
-    <div class="cake-sub-label" style="margin-bottom:6px;">DINU MANIKA • SWEET 17 • DECEMBER 4, 2026</div>
+    <div class="cake-sub-label" style="margin-bottom:4px;">DINU MANIKA • SWEET 17 • DECEMBER 4, 2026</div>
 
-    <div class="single-collage-frame" id="singleCollageFrame" title="Tap collage to zoom 💖">
-      <img
-        class="single-collage-img"
-        id="singleCollageImg"
-        src="InShot_20261203_104406665[1].jpg"
-        alt="Dinu Manika 17th Birthday Collage"
-        onerror="if(!this.dataset.triedFallback){ this.dataset.triedFallback='1'; this.src='Picsart_26-12-02_19-20-58-332[1].jpg'; }"
-      />
-      <div class="collage-sub-caption">✨ Tap collage to zoom • Sweet 17 Memories 💖</div>
+    <div class="collage-dual-row">
+      <div class="single-collage-frame" id="singleCollageFrame1" title="Tap Collage 1 to zoom 💖">
+        <img
+          class="single-collage-img"
+          id="singleCollageImg1"
+          src="InShot_20261203_104406665[1].jpg"
+          alt="Dinu Manika 17th Birthday Collage 1"
+          onerror="if(!this.dataset.triedFallback){ this.dataset.triedFallback='1'; this.src='photo.jpg'; }"
+        />
+        <div class="collage-sub-caption">✨ Collage 01 • Tap to zoom 💖</div>
+      </div>
+
+      <div class="single-collage-frame alt-delay" id="singleCollageFrame2" title="Tap Collage 2 to zoom 💖">
+        <img
+          class="single-collage-img"
+          id="singleCollageImg2"
+          src="Picsart_26-12-02_19-20-58-332[1].jpg"
+          alt="Dinu Manika 17th Birthday Collage 2"
+          onerror="if(!this.dataset.triedFallback){ this.dataset.triedFallback='1'; this.src='photo.jpg'; }"
+        />
+        <div class="collage-sub-caption">✨ Collage 02 • Tap to zoom 💖</div>
+      </div>
     </div>
 
     <div class="ending-actions">
@@ -1150,8 +1181,8 @@
   </div>
 
   <script>
-    // Auto-unlock 15 seconds after page opens (replace with fixed date timestamp when ready)
-    const UNLOCK_TIME = Date.now() + 15000;
+    // Actual Unlock Time: December 4, 2026 at 12:00:00 AM (local time)
+    const UNLOCK_TIME = new Date(2026, 11, 4, 0, 0, 0).getTime();
 
     const canvas = document.getElementById('fxCanvas');
     const ctx = canvas.getContext('2d');
@@ -1715,8 +1746,10 @@
     const endingSealWrap = document.getElementById('endingSealWrap');
 
     const collageScene = document.getElementById('collageScene');
-    const singleCollageFrame = document.getElementById('singleCollageFrame');
-    const singleCollageImg = document.getElementById('singleCollageImg');
+    const singleCollageFrame1 = document.getElementById('singleCollageFrame1');
+    const singleCollageImg1 = document.getElementById('singleCollageImg1');
+    const singleCollageFrame2 = document.getElementById('singleCollageFrame2');
+    const singleCollageImg2 = document.getElementById('singleCollageImg2');
     const photoLightbox = document.getElementById('photoLightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
@@ -1770,7 +1803,7 @@
     if (!updateLockCountdown()) {
       const lockIv = setInterval(() => {
         if (updateLockCountdown()) clearInterval(lockIv);
-      }, 250);
+      }, 500);
     }
 
     function clearStageTimers() {
@@ -1905,7 +1938,7 @@
           }
         );
       } else if (num === 5) {
-        stepBadge.textContent = '📸 5/5 • Memory Collage';
+        stepBadge.textContent = '📸 5/5 • Memory Collages';
         collageScene.classList.add('active');
         launchFireworkSalvo();
         spawnGoldenConfetti(W * 0.5, H * 0.18, 65);
@@ -2009,9 +2042,14 @@
       openPhotoLightbox(keepsakePhoto.currentSrc || keepsakePhoto.src, 'Dinu Manika • Forever Promise 💞');
     });
 
-    singleCollageFrame.addEventListener('click', (e) => {
+    singleCollageFrame1.addEventListener('click', (e) => {
       e.stopPropagation();
-      openPhotoLightbox(singleCollageImg.currentSrc || singleCollageImg.src, 'Dinu Manika • Sweet 17 Collage 💖✨');
+      openPhotoLightbox(singleCollageImg1.currentSrc || singleCollageImg1.src, 'Dinu Manika • Sweet 17 Collage 01 💖✨');
+    });
+
+    singleCollageFrame2.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPhotoLightbox(singleCollageImg2.currentSrc || singleCollageImg2.src, 'Dinu Manika • Sweet 17 Collage 02 💖✨');
     });
 
     lightboxCloseBtn.addEventListener('click', (e) => {
