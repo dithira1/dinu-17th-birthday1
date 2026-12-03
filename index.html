@@ -68,6 +68,95 @@
       pointer-events: none;
     }
 
+    /* Countdown Lock Screen */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(30, 2, 18, 0.72);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.6s ease, transform 0.7s ease;
+    }
+
+    .lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      max-width: 420px;
+      width: 100%;
+      background: rgba(62, 8, 38, 0.56);
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      border-radius: 28px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.48);
+    }
+
+    .lock-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: #ffd166;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .lock-sub {
+      font-family: 'Quicksand', 'Noto Sans Sinhala', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff0f6;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .timer-box {
+      background: rgba(36, 3, 21, 0.55);
+      border: 1px solid rgba(255, 179, 202, 0.4);
+      border-radius: 16px;
+      padding: 12px 6px;
+    }
+
+    .timer-num {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffe082;
+      line-height: 1.1;
+    }
+
+    .timer-lbl {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #ffb3c8;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .lock-note {
+      font-family: 'Abhaya Libre', 'Noto Sans Sinhala', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffe89e;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88);
+    }
+
     /* Crazy Stage Transition Flash + Shockwave Ring */
     .crazy-flash {
       position: fixed;
@@ -900,6 +989,34 @@
   <div class="crazy-flash" id="crazyFlash"></div>
   <div class="crazy-ring" id="crazyRing"></div>
 
+  <!-- Lock Screen (Test Unlock: Dec 3, 2026 at 2:53 PM) -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="date-pill">⏳ TEST UNLOCK • DEC 3, 2026 AT 2:53 PM</div>
+      <h1 class="lock-title">Sweet 17 Surprise</h1>
+      <p class="lock-sub">Dinu Manika's 17th birthday surprise unlocks at <strong>2:53 PM today</strong>.</p>
+      <div class="timer-grid">
+        <div class="timer-box">
+          <div class="timer-num" id="cdDays">00</div>
+          <div class="timer-lbl">DAYS</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="cdHours">00</div>
+          <div class="timer-lbl">HOURS</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="cdMins">00</div>
+          <div class="timer-lbl">MINS</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-num" id="cdSecs">00</div>
+          <div class="timer-lbl">SECS</div>
+        </div>
+      </div>
+      <div class="lock-note">💖 2:53 PM වුණාම ඉබේම Unlock වෙයි ✨</div>
+    </div>
+  </div>
+
   <div class="start-screen" id="startScreen">
     <div class="start-card">
       <div class="date-pill">🗓️ DECEMBER 4, 2026 • SWEET 17</div>
@@ -1033,6 +1150,9 @@
   </div>
 
   <script>
+    // Test Unlock: December 3, 2026 at 2:53:00 PM (14:53:00 local time)
+    const UNLOCK_TIME = new Date(2026, 11, 3, 14, 53, 0).getTime();
+
     const canvas = document.getElementById('fxCanvas');
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0;
@@ -1548,6 +1668,12 @@
       }, speedMs);
     }
 
+    const lockScreen = document.getElementById('lockScreen');
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMins = document.getElementById('cdMins');
+    const cdSecs = document.getElementById('cdSecs');
+
     const startScreen = document.getElementById('startScreen');
     const hudBar = document.getElementById('hudBar');
     const stepBadge = document.getElementById('stepBadge');
@@ -1612,6 +1738,40 @@
     let arrowFired = false;
     let isTransitioningStage = false;
     let stageTimers = [];
+
+    function pad2(n) { return String(Math.max(0, n)).padStart(2, '0'); }
+
+    function updateLockCountdown() {
+      const diff = UNLOCK_TIME - Date.now();
+      if (diff <= 0) {
+        cdDays.textContent = '00';
+        cdHours.textContent = '00';
+        cdMins.textContent = '00';
+        cdSecs.textContent = '00';
+        if (!lockScreen.classList.contains('unlocked')) {
+          lockScreen.classList.add('unlocked');
+          spawnGoldenConfetti(W * 0.5, H * 0.2, 50);
+          spawnHeartBurst(W * 0.5, H * 0.45, 50);
+        }
+        return true;
+      }
+      const totalSecs = Math.floor(diff / 1000);
+      const d = Math.floor(totalSecs / 86400);
+      const h = Math.floor((totalSecs % 86400) / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+      cdDays.textContent = pad2(d);
+      cdHours.textContent = pad2(h);
+      cdMins.textContent = pad2(m);
+      cdSecs.textContent = pad2(s);
+      return false;
+    }
+
+    if (!updateLockCountdown()) {
+      const lockIv = setInterval(() => {
+        if (updateLockCountdown()) clearInterval(lockIv);
+      }, 500);
+    }
 
     function clearStageTimers() {
       stageTimers.forEach(id => clearTimeout(id));
@@ -1872,6 +2032,10 @@
     });
 
     document.getElementById('startBtn').addEventListener('click', () => {
+      if (Date.now() < UNLOCK_TIME) {
+        lockScreen.classList.remove('unlocked');
+        return;
+      }
       startSound();
       spawnGoldenConfetti(W * 0.5, H * 0.2, 45);
       startScreen.classList.add('hide');
