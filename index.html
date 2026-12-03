@@ -989,12 +989,12 @@
   <div class="crazy-flash" id="crazyFlash"></div>
   <div class="crazy-ring" id="crazyRing"></div>
 
-  <!-- Lock Screen (Auto-unlocks 15s after page load for quick testing) -->
+  <!-- Lock Screen (Unlocks: December 4, 2026 at 12:00 AM) -->
   <div class="lock-screen" id="lockScreen">
     <div class="lock-card">
-      <div class="date-pill">⏳ COUNTDOWN LOCK • AUTO UNLOCK TEST</div>
+      <div class="date-pill">🗓️ DEC 4, 2026 • 12:00 AM UNLOCK</div>
       <h1 class="lock-title">Sweet 17 Surprise</h1>
-      <p class="lock-sub">Dinu Manika's 17th birthday surprise is locked until the countdown finishes.</p>
+      <p class="lock-sub">Dinu Manika's 17th birthday surprise unlocks on <strong>December 4, 2026 at 12:00 AM</strong>.</p>
       <div class="timer-grid">
         <div class="timer-box">
           <div class="timer-num" id="cdDays">00</div>
@@ -1009,11 +1009,11 @@
           <div class="timer-lbl">MINS</div>
         </div>
         <div class="timer-box">
-          <div class="timer-num" id="cdSecs">15</div>
+          <div class="timer-num" id="cdSecs">00</div>
           <div class="timer-lbl">SECS</div>
         </div>
       </div>
-      <div class="lock-note">💖 Countdown එක ඉවර වුණාම ඉබේම Unlock වෙයි ✨</div>
+      <div class="lock-note">💖 දෙසැම්බර් 4 මැදියම් රැයට ඉබේම Unlock වෙයි ✨</div>
     </div>
   </div>
 
@@ -1150,8 +1150,8 @@
   </div>
 
   <script>
-    // Auto-unlock 15 seconds after page opens (replace with fixed date timestamp when ready)
-    const UNLOCK_TIME = Date.now() + 15000;
+    // Actual Unlock Time: December 4, 2026 at 12:00:00 AM (local time)
+    const UNLOCK_TIME = new Date(2026, 11, 4, 0, 0, 0).getTime();
 
     const canvas = document.getElementById('fxCanvas');
     const ctx = canvas.getContext('2d');
@@ -1770,7 +1770,7 @@
     if (!updateLockCountdown()) {
       const lockIv = setInterval(() => {
         if (updateLockCountdown()) clearInterval(lockIv);
-      }, 250);
+      }, 500);
     }
 
     function clearStageTimers() {
