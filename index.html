@@ -77,7 +77,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(28, 2, 16, 0.72);
+      background: rgba(28, 2, 16, 0.74);
       backdrop-filter: blur(8px);
       transition: opacity 0.6s ease, transform 0.65s ease;
     }
@@ -94,7 +94,7 @@
       background: rgba(62, 8, 38, 0.62);
       border: 1.5px solid rgba(255, 209, 102, 0.55);
       border-radius: 28px;
-      padding: 30px 22px;
+      padding: 32px 22px;
       text-align: center;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 77, 141, 0.28);
     }
@@ -154,28 +154,10 @@
 
     .cd-sinhala-note {
       font-family: 'Abhaya Libre', 'Noto Sans Sinhala', sans-serif;
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 700;
       color: #ffe89e;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-      margin-bottom: 14px;
-    }
-
-    .cd-preview-btn {
-      background: rgba(255, 77, 141, 0.25);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      color: #ffe89e;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .cd-preview-btn:hover {
-      background: rgba(255, 77, 141, 0.45);
-      transform: scale(1.03);
     }
 
     /* Crazy Stage Transition Flash + Shockwave Ring */
@@ -1055,7 +1037,6 @@
       </div>
 
       <div class="cd-sinhala-note">💖 දෙසැම්බර් 4 මැදියම් රැයට ඉබේම Unlock වෙයි ✨</div>
-      <button class="cd-preview-btn" id="previewUnlockBtn" type="button">🔓 Preview Unlock</button>
     </div>
   </div>
 
@@ -1726,7 +1707,6 @@
     const cdHours = document.getElementById('cdHours');
     const cdMins = document.getElementById('cdMins');
     const cdSecs = document.getElementById('cdSecs');
-    const previewUnlockBtn = document.getElementById('previewUnlockBtn');
     const unlockTargetTime = new Date(2026, 11, 4, 0, 0, 0).getTime();
     let countdownTimerId = null;
 
@@ -1763,11 +1743,6 @@
 
     updateCountdown();
     countdownTimerId = setInterval(updateCountdown, 1000);
-
-    previewUnlockBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      unlockSurprise();
-    });
 
     const startScreen = document.getElementById('startScreen');
     const hudBar = document.getElementById('hudBar');
